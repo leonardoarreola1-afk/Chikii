@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Para ti ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    background: #ffeef2;
+    overflow: hidden;
+    text-align: center;
+}
+canvas {
+    margin-top: 20px;
+}
+#code {
+    display: none;
+    font-size: 24px;
+    color: #ff4d6d;
+    font-family: cursive;
+}
+#clock-box {
+    display: none;
+    font-size: 20px;
+    color: #333;
+}
+.hand {
+    cursor: pointer;
+}
+</style>
+
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/hongru/jscex@master/jscex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/hongru/jscex@master/jscex-async.min.js"></script>
+<script src="https://cdn.jsdelivr.net/gh/hongru/jscex@master/jscex-async-powerpack.min.js"></script>
+</head>
+
+<body>
+
+<canvas id="canvas" width="1100" height="680"></canvas>
+
+<div id="code">
+<span>Te amo chiki ❤️</span>
+</div>
+
+<div id="clock-box">
+<span id="clock"></span>
+</div>
+
+<script>
+// FECHA PERSONALIZADA
+function timeElapse(date){
+    var current = new Date();
+    var seconds = (current - date) / 1000;
+
+    var days = Math.floor(seconds / (3600 * 24));
+    seconds %= (3600 * 24);
+
+    var hours = Math.floor(seconds / 3600);
+    seconds %= 3600;
+
+    var minutes = Math.floor(seconds / 60);
+    seconds %= 60;
+
+    document.getElementById("clock").innerHTML =
+        days + " días " + hours + " horas " + minutes + " min " + Math.floor(seconds) + " seg ❤️";
+}
+
+(function () {
+    var canvas = $('#canvas');
+    var ctx = canvas[0].getContext("2d");
+
+    var width = canvas.width();
+    var height = canvas.height();
+
+    function drawTree(x, y, len, angle, depth) {
+        if (depth === 0) return;
+
+        var x2 = x + len * Math.cos(angle);
+        var y2 = y - len * Math.sin(angle);
+
+        ctx.beginPath();
+        ctx.moveTo(x, y);
+        ctx.lineTo(x2, y2);
+        ctx.strokeStyle = "pink";
+        ctx.lineWidth = depth;
+        ctx.stroke();
+
+        drawTree(x2, y2, len * 0.75, angle - 0.3, depth - 1);
+        drawTree(x2, y2, len * 0.75, angle + 0.3, depth - 1);
+
+        // FLORES tipo peonias 🌸
+        if (depth < 3) {
+            ctx.beginPath();
+            ctx.arc(x2, y2, 6, 0, Math.PI * 2);
+            ctx.fillStyle = "#ff69b4";
+            ctx.fill();
+        }
+    }
+
+    drawTree(width/2, height, 120, Math.PI/2, 10);
+
+    // FECHA: 19 JUNIO 2025
+    var together = new Date(2025, 5, 19);
+
+    $("#code").fadeIn(2000);
+    $("#clock-box").fadeIn(2000);
+
+    setInterval(function(){
+        timeElapse(together);
+    },1000);
+
+})();
+</script>
+
+</body>
+</html>
